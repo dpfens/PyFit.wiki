@@ -24,14 +24,17 @@ To install, download the [latest release](https://github.com/dpfens/PyFit/archiv
 python setup.py install
 ```
 
-## Tests
-To test the calculations of PyFit, run the python distutils test:
-```
-python setup.py test
-```
-
 ## Local Install
 To install to a local directory, use the `--inplace` switch when installing:
 ```
 python setup.py install --inplace
 ```
+
+## Testing
+To unit test the calculations of PyFit, run the python `distutils` test:
+```
+python setup.py test
+```
+
+## Support
+Please raise potential bugs on [Github](https://github.com/dpfens/PyFit/issues).
