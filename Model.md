@@ -11,21 +11,21 @@ The model can accept any unit for time (t1 & t2) and distance (d1 and d2), so lo
 Riegel, P. S. (August 1977). "Time Predicting". Runner's World Magazine.
 Riegel, Peter S. (May–June 1981). "Athletic Records and Human Endurance". American Scientist. 69: 285–290.
 
-##### predictDistance(float t2)
+##### distance(float t2)
 Predict the distance traversed in a given period of time (t2) based on the time (t1) and distance (d2) used in the class constructor
 
-##### predictTime(float d2)
+##### time(float d2)
 Predict the time to travel a given distance (d2) based on the time (t1) and distance (d2) used in the class constructor
 
 #### Cameron(float t1, float d1)
-A class for making predictions based on the **Riegel model** for predicting endurance performances between 400m and 50 miles.  The model is based on non-linear regression model from top times in the U.S. and in the world in 1998.
+A class for making predictions based on the **Cameron model** for predicting endurance performances between 400m and 50 miles.  The model is based on non-linear regression model from top times in the U.S. and in the world in 1998.
 
 Time (t1) should be specified in seconds
-Based on the units used in the initial regression model, distance (d1) must be specified in miles.
+While distance values in the initial regression model were required to be in miles, this implementation takes meters(m) as the input unit for distance.
 
 [source](http://www.cs.uml.edu/~phoffman/cammod.html)
 
-##### predictTime(float d2)
+##### time(float d2)
 Predict the time to travel a given distance (d2) based on the time (t1) and distance (d2) used in the class constructor.  Returns
 
 As in the constructor, distance (d2) must be specified in miles
