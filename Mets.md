@@ -20,6 +20,11 @@ Converts a MET value to kilocalories/minute based on the body mass of an individ
 
 Ehrman, Jonathan K. ACSM's Resource Manual for Guidelines for Exercise Testing and Prescription. 6th ed. Philadelphia: Wolters Kluwer Health/Lippincott Williams & Wilkins, 2010. Print.
 
+##### stairmasterMets(int setting)
+For use in submaximal tests on the StairMaster 4000 PT step ergometer.  Returns VO2max in kcal/kg*hour.
+
+Howley, Edward T., Dennis L. Colacino, and Thomas C. Swensen. "Factors Affecting the Oxygen Cost of Stepping on an Electronic Stepping Ergometer." *Medicine & Science in Sports & Exercise* 24.9 (1992): n. pag. NCBI. Web. 10 Nov. 2016.
+
 ## target(float vO2Max, float intensity)
 Used to estimate a MET value for a given VO2max intensity.  The returned target MET value can be used to identify an activity that has a close or matching MET value.
 

@@ -212,12 +212,6 @@ Ehrman, Jonathan K. ACSM's Resource Manual for Guidelines for Exercise Testing a
 
 Heyward, Vivian H. "Metabolic Equations for Estimating Gross VO2 (ACSM 2010)." 2010. *Advanced Fitness Assessment and Exercise Prescription. 6th ed.* Champaign, IL: Human Kinetics, 2010. N. pag. Print.
 
-##### stairmasterMets(int setting)
-For use in submaximal tests on the StairMaster 4000 PT step ergometer.
-
-Howley, Edward T., Dennis L. Colacino, and Thomas C. Swensen. "Factors Affecting the Oxygen Cost of Stepping on an Electronic Stepping Ergometer." *Medicine & Science in Sports & Exercise* 24.9 (1992): n. pag. NCBI. Web. 10 Nov. 2016.
-
-
 ##### usop(float hrMax, float restingHR)
 Based on measurements on well-trained men aged 21 to 51 only, the formula is most reliable when based on actual measurement of maximum heart rate, rather than an age-related estimate
 
