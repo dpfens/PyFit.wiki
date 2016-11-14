@@ -17,7 +17,7 @@
 - [Equations](https://github.com/dpfens/PyFit/wiki/Equations)
 
 ## Installing
-PyFit is written using functions found in the `libc.math` C library.  PyFit requires that the operatng system has Cython and/or a C compiler (`gcc`) to compiled the C code into shared objects to be used my Python.
+PyFit is written using functions found in the `libc.math` C library.  PyFit requires that the operatng system has Cython and/or a C compiler (`gcc`) to compiled the C code into shared objects to be used by Python.
 
 To install, download the [latest release](https://github.com/dpfens/PyFit/archive/v2.0.zip).  Install the library using the `setup.py` script:
 ```
