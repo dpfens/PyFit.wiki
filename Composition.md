@@ -8,7 +8,7 @@ Returns the estimated daily water need (in Liters) based on weight (in kilograms
 ### class Index(float weight, float height)
 
 #### bai(float hipCircumference)
-The **body adiposity index (BAI)** is a method of measuring the amount of body fat in humans.  Based on population studies, the BAI is approximately equal to the percentage of body fat for adult men and women of differing ethnicities.
+The **body adiposity index (BAI)** is a method of measuring the amount of body fat in humans.  The BAI uses the the size of the hips and the height of the participant to estimate body fat.  BAI is approximately equal to the percentage of body fat for adult men and women of differing ethnicities.
 
 "A Better Index of Body Adiposity". Obesity - A Research Journal. Retrieved 7 March 2011.
 
@@ -32,14 +32,16 @@ Individuals with BMI Prime less than 0.74 are underweight; those with between 0.
 Gadzik, James (2006). "'How much should I weigh?' Quetelet's equation, upper weight limits, and BMI prime". Connecticut Medicine. 70 (2): 81–88. PMID 16768059
 
 #### bsi(float waist_circumference)
-**Body Shape Index (BSI)** is a metric for assessing the health implications of a given human body height, mass and waist circumference. The inclusion of waist circumference is believed to make the BSI a better indicator of the health risks from excess weight than the standard Body Mass Index.
+**Body Shape Index (BSI)** is a metric for assessing the health implications of a given human body based on height, mass and waist circumference. Including waist circumference is believed to make the BSI a better indicator of the health risks from excess weight than the standard Body Mass Index.
+
+Also called the [aBSI](https://en.wikipedia.org/wiki/Body_Shape_Index)
 
 "Doctors expose BMI shortcomings". London Evening Standard. Evening Standard Limited. 2006-01-18. Retrieved 2013-09-12.
 
 Krakauer, Nir Y.; Jesse C. Krakauer (2012-07-18). "A New Body Shape Index Predicts Mortality Hazard Independently of Body Mass Index". PLOS ONE. 7: e39504. doi:10.1371/journal.pone.0039504. Retrieved 2013-09-12.
 
 #### corpulence()
-The **Corpulence measure** or **Ponderal Index**  is a measure of leanness (corpulence) of a person
+The **Corpulence measure** or **Ponderal Index**  is a measure of leanness (corpulence) of a person.  Like BMI, the corpulence measure is based on mass and height of an individual.  Also called **Rohrer's Index**.
 
 The Corpulence index is known to have a number of benefits over Body Mass Index (BMI):
 - yields valid results even for very short and very tall persons
@@ -51,18 +53,18 @@ Foods and Nutrition Encyclopedia, Audrey H. Ensminger, Marion Eugene Ensminger. 
 Babar, Sultan (March 2015). "Evaluating the Performance of 4 Indices in Determining Adiposity". Clinical Journal of Sports Medicine. Lippincott Williams & Wilkins). 25 (2): 183
 
 #### sbsi(float bsa, float vertical_trunk_circumference, waist_circumference)
-The **Surface-based Body Shape Index (SBSI)** outperformed BMI, waist circumference, and Body Shape Index (BSI)
+The **Surface-based Body Shape Index (SBSI)** outperforms BMI,  waist to height ratio (WHtR), waist-to-hip ratio (WHR) and Body Shape Index (BSI) at mortality hazard prediction.  SBSI has a generally linear relationship with age and increases with mortality.
 
 "A New Potential Replacement for Body Mass Index | RealClearScience". www.realclearscience.com. Retrieved 2015-12-31.
 
-Rahman, Syed Ashiqur; Adjeroh, Donald (2015). "PLOS ONE: Surface-Based Body Shape Index and Its Relationship with All-Cause Mortality". PLoS ONE. 10 (12): e0144639. Bibcode:2015PLoSO..1044639R. doi:10.1371/journal.pone.0144639. PMID 26709925.
+Rahman, Syed Ashiqur; Adjeroh, Donald (2015). "PLOS ONE: Surface-Based Body Shape Index and Its Relationship with All-Cause Mortality". PLoS ONE. 10 (12): e0144639. Bibcode:2015PLoSO..1044639R. doi:[10.1371/journal.pone.0144639](http://dx.doi.org/10.1371/journal.pone.0144639). PMID 26709925.
 
 #### WHR(float waistCircumference, float hipCircumference)
 The **waist-to-hip ratio(WHR)** has been used as an indicator or measure of health, and the risk of developing serious health conditions. WHR correlates with fertility (with different optimal values for males and females).
 
-The World Health Organization(WHO) states that abdominal obesity is defined as a waist–hip ratio above 0.90 for males and above 0.85 for females, or a body mass index (BMI) above 30.0.[5] The National Institute of Diabetes, Digestive and Kidney Diseases (NIDDK) states that women with waist–hip ratios of more than 0.8, and men with more than 1.0, are at increased health risk because of their fat distribution.
+According to the World Health Organization(WHO), abdominal obesity is defined as a waist–hip ratio above 0.90 for males and above 0.85 for females, or a body mass index (BMI) above 30.0.[5] The National Institute of Diabetes, Digestive and Kidney Diseases (NIDDK) states that women with waist–hip ratios of more than 0.8, and men with more than 1.0, are at increased health risk because of their fat distribution.
 
-WHR has been found to be a more efficient predictor of mortality in older people (>75 years of age) than waist circumference or BMI.
+WHR has been found to be a more efficient predictor of mortality in older people (75+ years of age) than waist circumference or BMI.
 
 "Waist Circumference and Waist-Hip Ratio, Report of a WHO Expert Consultation" [PDF](http://apps.who.int/iris/bitstream/10665/44583/1/9789241501491_eng.pdf). World Health Organization. 8–11 December 2008. Retrieved March 21, 2012.
 
