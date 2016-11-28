@@ -89,18 +89,27 @@ Studied population was 30 college aged females.  Performs best when `reps` range
 
 ##### predict(float weight)
 
+##### weight(float rm)
+Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
+
 http://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf
 
 #### Baechle(int reps)
 
 ##### predict(float weight)
 
+##### weight(float rm)
+Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
+
 BAECHLE, T.R. and EARLE, R.W. and WATHEN, D. (2000) Resistance training. In: BAECHLE, T.R. and EARLE, R.W., eds. *Essentials of Strength Training and Conditioning*. 2nd ed. Champaign, IL: Human Kinetics, p. 395-425
 
 #### Brzycki(int reps)
+The **Brzycki formula** for estimating a 1-Repetition Maximum (1-RM).  For repetitions less than 10, the Brzycki formula returns slightly higher estimated 1-RM than the Epley formula.  The two formulas are identical at 10 repetitions.
 
 ##### predict(float weight)
-The **Brzycki formula** for estimating a 1-Repetition Maximum (1-RM) in pounds.  For repetitions less than 10, the Brzycki formula returns slightly higher estimated 1-RM than the Epley formula.  The two formulas are identical at 10 repetitions.
+
+##### weight(float rm)
+Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
 
 Brzycki, Matt. A Practical Approach to Strength Training. Indianapolis, IN: Masters, 1995. Print. ISBN 1-57028-018-5.
 
@@ -112,17 +121,22 @@ The **Brzycki Two Set Max formula** is a 1-RM prediction equation based on the n
 Brzycki, M. 2000. Assessing strength. *Fitness Management* 16(7): 34-37
 
 #### Epley(int reps)
-The **Epley formula** for estimating a 1-Repetition Maximum (1-RM) in pounds.  For repetitions less than 10, the Epley formula returns slightly lower estimated 1-RM than the Brzycki formula.  The two formulas are identical at 10 repetitions.
-
-##### predict(float weight)
+The **Epley formula** for estimating a 1-Repetition Maximum (1-RM).  For repetitions less than 10, the Epley formula returns slightly lower estimated 1-RM than the Brzycki formula.  The two formulas are identical at 10 repetitions.
 
 EPLEY, B. (1985) Poundage Chart. Boyd Epley Workout. Lincoln, NE: Body Enterprises.
 
-#### Landers(int reps, float weight)
 
 ##### predict(float weight)
 
+
+#### Landers(int reps, float weight)
+
 LANDERS, J. (1985) Maximums Based on Reps. *National Strength and Conditioning Association Journal*. 6: 60-61.
+
+##### predict(float weight)
+
+##### weight(float rm)
+Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
 
 ##### percent()
 Returns a percentage of the 1 repetition maximum (1-RM)
@@ -133,6 +147,9 @@ http://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf
 For use with less than 11 repetitions
 
 ##### predict(float weight)
+
+##### weight(float rm)
+Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
 
 LeSuer, Dale A.; McCormick, James H.; Mayhew, Jerry L.; Wasserstein, Ronald L.; Arnold, Michael D. (November 1997). "The Accuracy of Prediction Equations for Estimating 1-RM Performance in the Bench Press, Squat, and Deadlift". *Journal of Strength and Conditioning Research*. 11 (4): 211–213. doi:[10.1519/00124278-199711000-00001](https://dx.doi.org/10.1519%2F00124278-199711000-00001)
 
@@ -155,11 +172,17 @@ Mayhew, Jerry L., John S. Ware, Michael G. Bemben, Bill Wilt, Tom E. Ward, Bill 
 ##### percent()
 Returns a percentage of the 1 repetition maximum (1-RM)
 
+##### weight(float rm)
+Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
+
 http://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf
 
 ##### McGlothin(int reps, float weight)
 
 ##### predict(float weight)
+
+##### weight(float rm)
+Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
 
 LeSuer, Dale A.; McCormick, James H.; Mayhew, Jerry L.; Wasserstein, Ronald L.; Arnold, Michael D. (November 1997). "The Accuracy of Prediction Equations for Estimating 1-RM Performance in the Bench Press, Squat, and Deadlift". *Journal of Strength and Conditioning Research*. 11 (4): 211–213. doi:[10.1519/00124278-199711000-00001](https://dx.doi.org/10.1519%2F00124278-199711000-00001)
 
@@ -167,10 +190,13 @@ LeSuer, Dale A.; McCormick, James H.; Mayhew, Jerry L.; Wasserstein, Ronald L.; 
 
 ##### predict(float weight)
 
-LeSuer, Dale A.; McCormick, James H.; Mayhew, Jerry L.; Wasserstein, Ronald L.; Arnold, Michael D. (November 1997). "The Accuracy of Prediction Equations for Estimating 1-RM Performance in the Bench Press, Squat, and Deadlift". *Journal of Strength and Conditioning Research*. 11 (4): 211–213. doi:[10.1519/00124278-199711000-00001](https://dx.doi.org/10.1519%2F00124278-199711000-00001)
-
 ##### percent(float weight)
 Returns a percentage of the 1 repetition maximum (1-RM)
+
+LeSuer, Dale A.; McCormick, James H.; Mayhew, Jerry L.; Wasserstein, Ronald L.; Arnold, Michael D. (November 1997). "The Accuracy of Prediction Equations for Estimating 1-RM Performance in the Bench Press, Squat, and Deadlift". *Journal of Strength and Conditioning Research*. 11 (4): 211–213. doi:[10.1519/00124278-199711000-00001](https://dx.doi.org/10.1519%2F00124278-199711000-00001)
+
+##### weight(float rm)
+Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
 
 [http://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf](http://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf)
 
@@ -190,6 +216,11 @@ http://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf
 
 #### Wathan(int reps, float weight)
 The **Wathan equation** for predicted the 1 repetition maximum (1-RM).  The Wathen equation most closely estimates 1-RM for all upper body exercises, the leg press, and dorsiflexion exercises, and can be used to determine resistance training intensities for older adults.
+
+##### predict(float weight)
+
+##### weight(self, float rm)
+Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
 
 LeSuer, Dale A.; McCormick, James H.; Mayhew, Jerry L.; Wasserstein, Ronald L.; Arnold, Michael D. (November 1997). "The Accuracy of Prediction Equations for Estimating 1-RM Performance in the Bench Press, Squat, and Deadlift". *Journal of Strength and Conditioning Research*. 11 (4): 211–213. doi:[10.1519/00124278-199711000-00001](https://dx.doi.org/10.1519%2F00124278-199711000-00001)
 
