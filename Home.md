@@ -17,7 +17,7 @@
 - [Equations](https://github.com/dpfens/PyFit/wiki/Equations)
 
 ## Installing
-PyFit is written using functions found in the `libc.math` C library.  PyFit requires that the operatng system has Cython and/or a C compiler (`gcc`) to compiled the C code into shared objects to be used by Python.
+PyFit is written using functions found in the `libc.math` Cython library.  PyFit requires that the operating system has Cython and/or a C compiler (`gcc`) to compile the C code into shared library files(in Unix-based systems) or dll files (in Windows) to be used by Python.
 
 To install, download the [latest release](https://github.com/dpfens/PyFit/archive/v2.0.zip).  Install the library using the `setup.py` script:
 ```
@@ -29,6 +29,34 @@ To install to a local directory, use the `--inplace` switch when installing:
 ```
 python setup.py install --inplace
 ```
+
+## Cython Importing
+To leverage PyFit from Cython, developers can use Cython's `cimport` to statically type Cython code. The root PyFit module has a `get_include` function that returns the parent directory of the PyFit library.  `pyfit.get_include()` should be used in the `include_dirs` argument in `setup.py` files for developer's own libraries.  Example:
+
+```
+# example.pyx (cython file)
+
+# use code in pyfit.strength module
+from pyfit cimport strength
+# use pyfit code from cython
+...
+```
+
+```
+# in setup.py file
+from distutils.core import setup
+from Cython.Build import cythonize
+import pyfit
+...
+setup(
+    name='mylibrary',
+    ext_modules = cythonize([
+            "example.pyx",
+    include_dirs = [pyfit.get_include()]
+...
+)
+```
+For a full tutorial on how to build a library in Cython, go to the Cython [documentation](http://docs.cython.org/en/latest/index.html)
 
 ## Testing
 To unit test the calculations of PyFit, run the python `distutils` test:
