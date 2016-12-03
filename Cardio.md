@@ -134,6 +134,26 @@ Returns total energy expenditure for children in kcal/day
 Returns kcal/min
 Humphrey R, The Exercise Caloric Challenge, Clinical Applications, ACSM’s Health & Fitness Journal, March/April 2006, Vol. 10, No. 2 pp.40-41
 
+#### class Terrain(double weight, double speed, double load)
+The **Pandolf, Givoni, and Goldman formula** for calculating energy expenditure based on weight of travelers (in kg), extra weight being carried (in kg), speed of walking (meters/second), type of terrain, and the steepness of the terrain (in percent).
+
+##### pandolf(double terrain, double slope)
+The **Pandolf, Givoni, and Goldman formula** for calculating energy expenditure.  Funded by the United States Army Research Institute of Environmental Medicine.
+Returns metabolic rate in watts.
+
+Pandolf K.B., Givoni B., Goldman R.F. Predicting energy expenditure with
+loads while standing or walking very slowly. J Appl Physiol 43: 577–581,
+1977
+
+##### santee(double terrain, double slope)
+The **Santee formula** for calculating energy expenditure.  The formula is an updated version of the **Pandolf formula** that more accurately takes into account downhill travel.  The formula is for use with negative (downhill) slopes.
+Returns metabolic rate in watts.
+
+Matthew W.T., Santee W.R., Berglund L.G. Solar Load Inputs for
+USARIEM Thermal Strain Models and the Solar Radiation-Sensitive
+Components of the WBGT Index (Technical Report T01/13– 01). Natick,
+MA: U.S. Army Research Institute of Environmental Medicine, 2001.
+
 ### cardio.respiration
 
 #### class ResidualVolume(float age, float weight, float height)
