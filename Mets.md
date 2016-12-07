@@ -15,7 +15,7 @@ One MET is defined as 1 kcal/kg/hour and is roughly equivalent to the energy cos
 ## METs()
 A class for instantiating 831 METs from the Compendium of Physical Activities.  The MET instances are stored as a list under the `list` attribute
 
-## toKCal(float mets, float weight)
+## toKCal(double mets, double weight)
 Converts a MET value to kilocalories/minute based on the body mass of an individual
 
 Ehrman, Jonathan K. ACSM's Resource Manual for Guidelines for Exercise Testing and Prescription. 6th ed. Philadelphia: Wolters Kluwer Health/Lippincott Williams & Wilkins, 2010. Print.
@@ -25,7 +25,7 @@ For use in submaximal tests on the StairMaster 4000 PT step ergometer.  Returns 
 
 Howley, Edward T., Dennis L. Colacino, and Thomas C. Swensen. "Factors Affecting the Oxygen Cost of Stepping on an Electronic Stepping Ergometer." *Medicine & Science in Sports & Exercise* 24.9 (1992): n. pag. NCBI. Web. 10 Nov. 2016.
 
-## target(float vO2Max, float intensity)
+## target(double vO2Max, double intensity)
 Used to estimate a MET value for a given VO2max intensity.  The returned target MET value can be used to identify an activity that has a close or matching MET value.
 
 Ehrman, Jonathan K. ACSM's Resource Manual for Guidelines for Exercise Testing and Prescription. 6th ed. Philadelphia: Wolters Kluwer Health/Lippincott Williams & Wilkins, 2010. Print.

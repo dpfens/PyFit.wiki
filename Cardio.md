@@ -20,9 +20,9 @@ A module for calculating maximum heart rate and residual volume across fitness l
 #### HREstimator()
 Estimator classes for predicting maximum heart rate (HRMax) based on age.  All of these classes inherit from the `HREstimator` class and have the same interface.  To change the equation for predicting HRMax, developers can swap out the estimator class rather than changing their application logic.
 
-All classes do not have any required fields in the constructor, and use the `predict(float age)` method to predict the HRMax for an individual.
+All classes do not have any required fields in the constructor, and use the `predict(double age)` method to predict the HRMax for an individual.
 
-All classes also include an `age(float hr)` method, which predicts the age of an individual (in years) based on maximum heart rate based on the HRMax equation.
+All classes also include an `age(double hr)` method, which predicts the age of an individual (in years) based on maximum heart rate based on the HRMax equation.
 
 ##### Astrand()
 The **Astrand equation** for estimating maximum heart rate (HRMax).  For use on men and women ages 4 to 34 yr
@@ -66,10 +66,10 @@ Tanaka H, Monahan KD, Seals DR (January 2001). "Age-predicted maximal heart rate
 
 #### cardio.heart.mean_arterial_pressure(int diastolic_bp, int systolic_bp)
 
-#### cardio.heart.karvonen(float hrMax, float hrRest, float intensity)
+#### cardio.heart.karvonen(double hrMax, double hrRest, double intensity)
 The **Karvonen Method** for target heart rate (THR) - using a range of 50% to 85% intensity.  The formula is used to calculate heart rate for exercise at a percentage training intensity
 
-#### cardio.heart.zoladz(float hrMax, float adjuster)
+#### cardio.heart.zoladz(double hrMax, double adjuster)
 **Zoladz Method** for target heart rate (THR) -  derives exercise zones by subtracting values from HRmax.  REsults are +/- 5 bpm
 
 - Zone 1 Adjuster (easy exercise) = 50 bpm
@@ -80,7 +80,7 @@ The **Karvonen Method** for target heart rate (THR) - using a range of 50% to 85
 
 ### cardio.energy
 
-#### class BMR(int gender, float age, float weight, float height)
+#### class BMR(int gender, double age, double weight, double height)
 A class for estimating the [resting metabolic rate](https://en.wikipedia.org/wiki/Resting_metabolic_rate) of children, adults, and older adults over a given time period
 
 ##### HB()
@@ -100,7 +100,7 @@ The **Mifflin St. Jeor Equation** for basal metabolic rate (BMR).  The American 
 
 Mifflin, MD; St Jeor, ST; Hill, LA; Scott, BJ; Daugherty, SA; Koh, YO (1990). "A new predictive equation for resting energy expenditure in healthy individuals". *The American Journal of Clinical Nutrition*. 51 (2): 241–7. PMID 2305711.
 
-#### class RMR(int gender, float age, float weight, float height)
+#### class RMR(int gender, double age, double weight, double height)
 
 ##### quick()
 A quick estimate of resting metabolic rate (RMR) based on body mass
@@ -110,16 +110,16 @@ Estimate resting metabolic rate based o body surface area (BSA)
 
 Note: every decade after age 40, RMR decreases by 2-5% (Sharkey and Gaskill, 2007)
 
-#### kma(float lbm)
+#### kma(double lbm)
 The **Katch-McArdle Formula** for resting daily energy expenditure (RDEE).  This formula takes lean body mass, whereas the BMR class mehods do not.
 
 McArdle, W (2006). Essentials of Exercise Physiology. Lippincott Williams & Wilkins. p. 266. ISBN 9780495014836.
 
-#### cunningham(float lbm)
+#### cunningham(double lbm)
 The **Cunningham equation** for resting metabolic rate (RMR). This formula is similar to Katch-McArdle, but provides a slightly higher estimate.
 
 
-#### class TEE(int gender, float age, float weight, float height)
+#### class TEE(int gender, double age, double weight, double height)
 A class for estimating the total energy expenditure (TEE) in children and adults of varying levels of physical activity.  The `enum.Activity` class provides constants for use as `activity` arguments
 
 ##### child(int activity)
@@ -130,7 +130,7 @@ Returns total energy expenditure for children in kcal/day.
 Returns total energy expenditure for children in kcal/day
 `activity` is an identified physical activity level based on Physical Activity Level(PAL) calculations.
 
-##### activity(float mets)
+##### activity(double mets)
 Returns kcal/min
 Humphrey R, The Exercise Caloric Challenge, Clinical Applications, ACSM’s Health & Fitness Journal, March/April 2006, Vol. 10, No. 2 pp.40-41
 
@@ -156,7 +156,7 @@ MA: U.S. Army Research Institute of Environmental Medicine, 2001.
 
 ### cardio.respiration
 
-#### class ResidualVolume(float age, float weight, float height)
+#### class ResidualVolume(double age, double weight, double height)
 A class for calculating the residual volume of the lungs for men and women across the lifespan
 
 ##### berglund()
@@ -181,28 +181,28 @@ Returns the residual volume in Liters
 
 Goldman, H.I., and Becklake, M.R. 1959. Respiratory function tests: Normal values at medium altitudes and the prediction of normal results. *American Review of Tuberculosis and Respiratory Diseases* 79: 457-467.
 
-##### obrien(float bsa)
+##### obrien(double bsa)
 Returns the residual volume in Liters
 Standard Error of the Estimate (SEE) = 0.49 Liters
 
 O'Brien, R.J., and Drizd, T.A. 1983. Roentgenographic determination of total lung capacity: Normal values from a national population survey. *American Review of Respiratory Diseases* 128: 949-952.
 
-#### class VO2(int gender, float age, float weight, float height)
+#### class VO2(int gender, double age, double weight, double height)
 A class for calculating VO2 and VO2Max in both male and female children, adults, and older adults.
 
-##### reserve(float vo2Max, float vo2Rest=3.5)
+##### reserve(double vo2Max, double vo2Rest=3.5)
 Returns VO2 in mL/kg*min
 VO2 Reserve (VO2R) is the difference between resting VO2 and VO2Max.  Percent VO2 Reserve (%VO2R) is considered a more accurate metric for establishing relative exercise intensity than %VO2Max in both low-fit individuals and elite athletes.
 
 Ehrman, Jonathan K. *ACSM's Resource Manual for Guidelines for Exercise Testing and Prescription. 6th ed.* Philadelphia: Wolters Kluwer Health/Lippincott Williams & Wilkins, 2010. Print.
 
-##### cooper(float distance)
+##### cooper(double distance)
 Returns VO2max in mL/kg*min
 The **Cooper VO2Max test**  is a submaximal VO2Max test based on a population of healthy adults. Returns VO2Max in mL/kg*min.
 
 COOPER, K.H. (1968) A means of assessing maximal oxygen intake. JAMA. 203, p. 135-138
 
-##### walkingGross(float speed, float grade)
+##### walkingGross(double speed, double grade)
 For speeds between 50-100 minter/min (1.9-3.7mph).  Returns Gross VO2max in mL/kg/min
 
 **speed** in meters/minute
@@ -210,7 +210,7 @@ For speeds between 50-100 minter/min (1.9-3.7mph).  Returns Gross VO2max in mL/k
 
 Heyward, Vivian H. "Metabolic Equations for Estimating Gross VO2 (ACSM 2010)." 2010. *Advanced Fitness Assessment and Exercise Prescription. 6th ed.* Champaign, IL: Human Kinetics, 2010. N. pag. Print.
 
-##### runningGross(float speed, float grade)
+##### runningGross(double speed, double grade)
 For speeds greater than 134 meters/min (5.0 mph).  Returns Gross VO2max in mL/kg/min
 If truly jogging (not walking), this equation can be used for speed of 80-134 meters/min (3-5 mph)
 **speed** in meters/minute
@@ -218,12 +218,12 @@ If truly jogging (not walking), this equation can be used for speed of 80-134 me
 
 Heyward, Vivian H. "Metabolic Equations for Estimating Gross VO2 (ACSM 2010)." 2010. *Advanced Fitness Assessment and Exercise Prescription. 6th ed.* Champaign, IL: Human Kinetics, 2010. N. pag. Print.
 
-##### legErgometryGross(self, float mass, float work)
+##### legErgometryGross(self, double mass, double work)
 Returns gross VO2max in mL/kg/min
 
 Heyward, Vivian H. "Metabolic Equations for Estimating Gross VO2 (ACSM 2010)." 2010. *Advanced Fitness Assessment and Exercise Prescription. 6th ed.* Champaign, IL: Human Kinetics, 2010. N. pag. Print.
 
-##### armErgometryGross(float mass, float work)
+##### armErgometryGross(double mass, double work)
 **mass** in kg
 **work** in power output in Watts
 Returns Gross VO2max in mL/kg/min
@@ -232,33 +232,33 @@ Heyward, Vivian H. "Metabolic Equations for Estimating Gross VO2 (ACSM 2010)." 2
 
 Ehrman, Jonathan K. ACSM's Resource Manual for Guidelines for Exercise Testing and Prescription. 6th ed. Philadelphia: Wolters Kluwer Health/Lippincott Williams & Wilkins, 2010. Print.
 
-##### steppingGross(float height, float frequency)
+##### steppingGross(double height, double frequency)
 **height** of bench in meters
 **frequency** in steps/minute
 Returns Gross VO2max in mL/kg/min
 
 Heyward, Vivian H. "Metabolic Equations for Estimating Gross VO2 (ACSM 2010)." 2010. *Advanced Fitness Assessment and Exercise Prescription. 6th ed.* Champaign, IL: Human Kinetics, 2010. N. pag. Print.
 
-##### usop(float hrMax, float restingHR)
+##### usop(double hrMax, double restingHR)
 The **Uth–Sørensen–Overgaard–Pedersen estimation** is a VO2Max estimate based on measurements of maximum heart rate and mininum heart rate in well-trained men aged 21 to 51. The formula is most reliable when based on actual measurement of maximum heart rate, rather than an age-related estimates.
 
 The estimation uses the ratio of maximum heart rate (HrMax) to resting heart rate (restingHR) to predict VO2max, and returns VO2Max in mL/kg/minute.
 
 Uth, Niels; Henrik Sørensen; Kristian Overgaard; Preben K. Pedersen (January 2004). "Estimation of VO2max from the ratio between HRmax and HRrest--the Heart Rate Ratio Method". *Eur J Appl Physiol.* 91 (1): 111–5. doi:10.1007/s00421-003-0988-y. PMID 14624296.
 
-##### foxErgometry(float hr5)
+##### foxErgometry(double hr5)
 The equation for predicting VO2Max in a population of healthy adults using the submaximal **Fox test**.
 Return VO2Max in mL/kg/min
 
 Fox, E. L. 1973. A simple, accurate technique for predicting maximal aerobic power. *Journal of Applied Physiology*, 35: 914 - 16
 
-##### ebbelingTreadmill(float speed, float hr)
+##### ebbelingTreadmill(double speed, double hr)
 A single-stage treadmill walking test developed by **Ebbeling and colleagues** for estimating VO2max of low-risk, healthy adults 20-59 years.
 Return VO2Max in mL/kg/min
 
 Ebbeling, Cara B., Ann Ward, Elaine M. Puleo, Jeffrey Widrick, and James M. Rippe. "Development of a Single-stage Submaximal Treadmill Walking Test." *Medicine & Science in Sports & Exercise* 23.8 (1991): n. pag. NIH. Web. 5 Nov. 2016. [<https://www.ncbi.nlm.nih.gov/pubmed/1956273>](https://www.ncbi.nlm.nih.gov/pubmed/1956273).
 
-##### kline(float time, float hrPeak)
+##### kline(double time, double hrPeak)
 The Kline et al. (1987) formula for the **1-mile walk Rockport Test** for VO2Max. Returns VO2Max in mL/kg/min.
 
 Kline, Greg M., John P. Porcari, Robert Hintermeister, Patty S. Freedson, Ann Ward, Robert F. Mccarron, Jessica Ross, and James M. Rippe. "Estimation of &OV0312;O2max from a One-mile Track Walk, Gender, Age, and Body Weight." *Medicine & Science in Sports & Exercise* 19.3 (1987): n. pag. Web.
@@ -267,7 +267,7 @@ McSwegin P, Plowman S, Wolff G, Guttenberg G. The validity of a one-mile walk te
 
 George, J. D. et al. VO2max estimation from a submaximal 1-mile track jog for fit college-age individuals. *Medicine and Science in Sports and Exercise*, 25, 401-406, 1993.
 
-##### larsen(float time, float hr)
+##### larsen(double time, double hr)
 The **Larsen VO2Max formula** for use in the 1.5 mile run/walk test.  For use with young adults (18-29 years old).  Returns VO2Max in mL/kg/min.
 
 Standard Error of Estimation = 2.5 mL/kg*min
@@ -275,42 +275,42 @@ TE = 2.68 mL/kg*min
 
 LARSEN, G. et al. (2002) Prediction of maximum oxygen consumption from walking, jogging, or running. *Research quarterly for exercise and sport*, 73 (1), p. 66-72.
 
-##### astrandStep(float hr)
+##### astrandStep(double hr)
 The **Astrand Step Test** formula for estimating a participant's VO2Max.  Returns VO2Max in L/min.
 
 Marley, W. P., and A. C. Linnerud. "Astrand-ryhming Step Test Norms for College Students." *British Journal of Sports Medicine* 10.2 (1976): 76-79. NIH. Web. 5 Nov. 2016. <[http://bjsm.bmj.com/content/10/2/76.long](http://bjsm.bmj.com/content/10/2/76.long)>.
 
-##### qcStep(float hr)
+##### qcStep(double hr)
 The **Queen's College Step Test** formula for estimating a participant's VO2Max.  Returns VO2Max in mL/kg/min.
 
 McArdle, W.D., Katch, F.I., Pechar, G.S., Jacobson, L., and Ruck, S. 1972. Reliability and interrelationships between maximal oxygen intake, physical working capacity and step-test scores in college women. *Medicine and Science in Sports* 4: 182-186.
 
-##### georgeRW(float time)
+##### georgeRW(double time)
 The formula for the **George single-stage jogging test** formula. For use with the George 1 mile jog test.  Returns VO2Max in mL/kg/min.
 
 George, J., Vehrs, P., Allsen, P., Fellingham, G., and Fisher, G. 1993. VO2max estimation from a submaximal 1-mile track jog for fit college-age individuals. *Medicine & Science in Sports & Exercise* 25: 401-406
 
-##### georgeSteady(float speed, float hr)
+##### georgeSteady(double speed, double hr)
 The George formula for the **1 mile steady state jog test**.  Returns VO2Max in mL/kg/min.
 
 George, J., Vehrs, P., Allsen, P., Fellingham, G., and Fisher, G. 1993. VO2max estimation from a submaximal 1-mile track jog for fit college-age individuals. *Medicine & Science in Sports & Exercise* 25: 401-406
 
-##### georgeTreadmill(float speed, float hr)
+##### georgeTreadmill(double speed, double hr)
 Returns VO2Max in mL/kg/min.
 
 George, J., Vehrs, P., Allsen, P., Fellingham, G., and Fisher, G. 1993. VO2max estimation from a submaximal 1-mile track jog for fit college-age individuals. *Medicine & Science in Sports & Exercise* 25: 401-406
 
-##### treadmillSubmaxSingleStage(float sm1, float hr1, float hrmax)
+##### treadmillSubmaxSingleStage(double sm1, double hr1, double hrmax)
 Returns VO2Max in mL/kg/min.
 
 Heyward, Vivian H. "Treadmill Submaximal Exercise Tests: single-stage Model." *Advanced Fitness Assessment and Exercise Prescription. 6th ed.* Champaign, IL: Human Kinetics, 2010. 85. Print.
 
-##### treadmillSubmaxVO2Multistage(float sm1, float hr1, float sm2, float hr2, float hrMax)
+##### treadmillSubmaxVO2Multistage(double sm1, double hr1, double sm2, double hr2, double hrMax)
 Returns VO2Max in mL/kg/min.
 
 Heyward, Vivian H. "Treadmill Submaximal Exercise Tests: Multistage Model." *Advanced Fitness Assessment and Exercise Prescription. 6th ed.* Champaign, IL: Human Kinetics, 2010. 85. Print.
 
-##### curetonChild(float time)
+##### curetonChild(double time)
 The **Cureton formula** for estimating VO2Peak in the 1.0 mile run/walk in children (8-17 years old).  Returns VO2Max in mL/kg/min.
 
 Cureton, K.J., Sloniger, M., O'Bannon, J., Black, D., and McCormack, W. 1995. A generalized equation for prediction of VO2peak from 1-mile run/walk performance. *Medicine & Science in Sports & Exercise* 27: 445-451.
@@ -319,7 +319,7 @@ Note: For evaluating the fitness of younger children (5-7 years old), the 0.5 mi
 
 Rikli, Roberta E., Clayre Petray, and Ted A. Baumgartner. "The Reliability of Distance Run Tests for Children in Grades K-4." *Research Quarterly for Exercise and Sport* 63.3 (1992): 270-76. NCBI. Web. 10 Nov. 2016. <[https://www.ncbi.nlm.nih.gov/pubmed/1513957](https://www.ncbi.nlm.nih.gov/pubmed/1513957)>.
 
-##### balke(float time)
+##### balke(double time)
 Balke and Ware (1959) exercise test protocols.  Returns VO2Max in mL/kg/min.
 
 Source (Men)
@@ -328,10 +328,10 @@ Pollock, M.L., Bohannon, R.L., Cooper, K.H., Ayres, J.J., Ward, A., White, S.R.,
 Source (Women)
 POLLOCK et al. (1982) Comparative analysis of physiologic responses to three different maximal graded exercise test protocols in healthy women. *American Heart Journal*, 103 (3), p. 363-373
 
-##### balke15MinRun(self, float distance)
+##### balke15MinRun(self, double distance)
 The **Balke formula** for the 15 min run test for VO2Max.  Returns VO2Max in mL/kg/min.
 
-##### bruceMale(float time, float time2, float time3)
+##### bruceMale(double time, double time2, double time3)
 The Bruce protocol equation for use with active and sedentary men. The Bruce protocol is used for estimating VO2Max based on treadmill exercise.  Returns VO2Max in mL/kg/min.
 
 Standard Error of Estimate: 3.35 mL/kg/min
@@ -340,7 +340,7 @@ Note: For use with the standard Bruce protocol, not the Modified Bruce protocol
 
 FOSTER et al. (1984) Generalized equations for predicting functional capacity from treadmill performance. *American Heart Journal*, 107 (6), p. 1229-1234
 
-##### bruceFemale(float time)
+##### bruceFemale(double time)
 The Bruce protocol equation for use with active and sedentary women. The Bruce protocol is used for estimating VO2Max based on multi-stage treadmill exercise.  The protocol increases the workload by changing both speed and grade of the treadmill.  Returns VO2Max in mL/kg/min.
 
 Note: For use with the standard Bruce protocol, not the Modified Bruce protocol
@@ -350,7 +350,7 @@ Standard Error of Estimate: 2.7 mL/kg/min
 POLLOCK et al. (1982) Comparative analysis of physiologic responses to three different maximal graded exercise test protocols in healthy women. *American Heart Journal*, 103 (3), p. 363-373
 
 
-##### bruceEC(float time)
+##### bruceEC(double time)
 A VO2Max prediction equation for use with cardiac patients and elderly patients when using the **Bruce Treadmill protocol**.  Returns VO2Max in mL/kg/min.
 
 Standard Error of Estimation: 4.9 mL/kg/min
@@ -359,12 +359,12 @@ Note: Used only for treadmill walking while holding the handrails
 
 McConnell, Timothy R.;Clark, Bernard A., "Prediction of Maximal Oxygen Consumption During Handrail-Supported Treadmill Exercise". *Journal Of Cardiopulmonary Rehabilitation And Prevention*, 1987
 
-##### leger(float velocity)
+##### leger(double velocity)
 A **20m Shuttle run test** developed by Leger and colleagues (1988) to test the aerobic fitness of children, ages 8-19 years.  Returns VO2Max in mL/kg/min.
 
 Leger, L. A., D. Mercier, C. Gadoury, and J. Lambert. "The Multistage 20 Metre Shuttle Run Test for Aerobic Fitness." *Journal of Sports Sciences* 6.2 (1988): 93-101. NCBI. Web. 10 Nov. 2016. <[https://www.ncbi.nlm.nih.gov/pubmed/3184250](https://www.ncbi.nlm.nih.gov/pubmed/3184250)>.
 
-##### gilbertDaniels(float velocity, float time)
+##### gilbertDaniels(double velocity, double time)
 The **Glibert-Daniels formula** for VO2Max.  This formula is used to calculate VO2Maxfrom race results.  Returns VO2Max in mL/kg/min.
 
 DANIELS, J. (2005) Daniels Running Formula. 2nd Ed. Leeds, UK: Human Kinetics. p. 48
