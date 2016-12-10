@@ -3,7 +3,7 @@
 ##Submodules
 ### Aerobic
 
-#### Riegel(double t1, double d1)
+#### Riegel(double d1, double t1)
 A class for making predictions based on the **Riegel model** for predicting endurance performances between 3.5 minutes and 230 minutes. Riegel's analysis involved walking, running, and swimming.
 
 The model can accept any unit for time (t1 & t2) and distance (d1 and d2), so long as the units are consistently used.  For example, if `t1` is specified in minutes, `d2` is specified in `km`, and `predictTime` is called with `d2` specified in `km`, then the return value will be in minutes because that is what was specified in `t1`.
